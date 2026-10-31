@@ -48,7 +48,7 @@ class LaunchRequestHandler(AbstractRequestHandler):
             return handler_input.response_builder.add_directive(RenderDocumentDirective(token=DOCUMENT_TOKEN, document={
                 "type":"Link",
                 "src":f"doc://alexa/apl/documents/{DOCUMENT_ID}"
-            }, datasources=DATASOURCE)).speak(What would you like to play?")
+            }, datasources=DATASOURCE)).speak("What would you like to play?")
         else:
             return handler_input.response_builder.speak("Sorry, this skill is a work in progress. This skill will fully release on October 2, 2027.").response
             self.close()
@@ -58,20 +58,20 @@ class GameCodeExceptionHandler(AbstractExceptionHandler):
         return handler_input.isGameCode
 
     def handle(self, handler_input):
-        if GameCodeExceptionHandler().canHandle(handler_input):
+        if self.can_handle(handler_input):
             exception_level = ["minimal", "caution", "warning", "danger", "automatic closure"][handler_input.alertLevel]
             return handler_input.response_builder.speak("This skill encountered a " + exception_level + " problem executing game code.").response
             if handler_input.alertLevel == 4:
                 self.close()
         else:
-            ConnectionExceptionHandler()
+            ConnectionExceptionHandler().handle(handler_input)
 
 class PlayCardIntentHandler(AbstractRequestHandler):
     def can_handle(self, handler_input):
         return is_intent_name("PlayCard")(handler_input)
 
     def handle(self, handler_input):
-        handler += {player: Player}
+        handler_input += {player: Player}
         if card.isAvailable(handler_input.get_slot_value("Color"), handler_input.get_slot_value("Value"), handler_input.get_slot_value("Element"), handler_input.player.inventory):
             return handler_input.response_builder.speak("You played a card.").response
         else:
