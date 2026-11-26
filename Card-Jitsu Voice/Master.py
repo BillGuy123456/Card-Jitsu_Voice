@@ -48,7 +48,7 @@ class LaunchRequestHandler(AbstractRequestHandler):
             return handler_input.response_builder.add_directive(RenderDocumentDirective(token=DOCUMENT_TOKEN, document={
                 "type":"Link",
                 "src":f"doc://alexa/apl/documents/{DOCUMENT_ID}"
-            }, datasources=DATASOURCE)).speak("What would you like to play?")
+            }, datasources=DATASOURCE)).speak("What would you like to play?").response
         else:
             return handler_input.response_builder.speak("Sorry, this skill is a work in progress. This skill will fully release on October 2, 2027.").response
             self.close()
@@ -77,7 +77,7 @@ class PlayCardIntentHandler(AbstractRequestHandler):
         else:
             GameCodeExceptionHandler().handle(handler_input + {isGameCode = True, alertLevel = 0})
 
-class StartGameIntentHandler(AbstractRequestHandler():
+class StartGameIntentHandler(AbstractRequestHandler):
     def can_handle(self, handler_input):
         return is_intent_name("StartGame")(handler_input):
     
